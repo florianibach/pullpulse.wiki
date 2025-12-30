@@ -184,4 +184,4 @@ Possible extensions:
 
 ---
 
-_This setup is fully self-hosted and does not require any external services._</em></p><pre><code>
+_This setup is fully self-hosted and does not require any external services._
