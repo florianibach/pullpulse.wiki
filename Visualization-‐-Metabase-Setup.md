@@ -9,6 +9,7 @@ No export, no agents, no additional services required.
 
 **Architecture:**
 
+```
 Docker Hub API
 ↓
 pullpulse
@@ -23,8 +24,6 @@ Metabase
 - Docker + Docker Compose
 - pullpulse running and collecting data
 - At least one completed poll cycle (tables must exist)
-
----
 
 ## Docker Compose Example
 
@@ -58,6 +57,7 @@ services:
       - MB_DB_FILE=/metabase-data/metabase.db
     restart: unless-stopped
 ```
+
 Start the stack:
 `docker compose -f docker-compose.metabase.yml up -d`
 ## Metabase Initial Setup
