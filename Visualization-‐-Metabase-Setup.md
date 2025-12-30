@@ -137,7 +137,7 @@ SELECT
   SUM(d.delta) AS pulls_last_7d
 FROM repo_deltas d
 JOIN repos r ON r.id = d.repo_id
-WHERE d.to_ts_utc &gt;= datetime('now', '-7 days')
+WHERE d.to_ts_utc >= datetime('now', '-7 days')
 GROUP BY repo
 ORDER BY pulls_last_7d DESC;
 ```
@@ -161,7 +161,7 @@ Optional filters:
 * Negative deltas may occur rarely (Docker Hub backend corrections)<
 * You may clamp negative values if desired:
 ```sql 
-CASE WHEN d.delta &lt; 0 THEN 0 ELSE d.delta END
+CASE WHEN d.delta < 0 THEN 0 ELSE d.delta END
 ```
 ## Read-Only Access (Recommended)
 Metabase accesses the SQLite database **read-only**
